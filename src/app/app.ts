@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { QrwcAngularService } from './services/qrwc-angular-service';
+import { environment } from '../environments/environment';
 import { EquipmentRack } from './equipment-rack/equipment-rack';
 import { VentPlateComponent } from './equipment-rack/vent-plate/vent-plate';
 import { Core24fComponent } from './core-24f/core-24f';
@@ -21,11 +22,8 @@ import { PinkNoiseComponent } from './pink-noise/pink-noise';
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
-  // Change this to your Core's IP address if different
-  // Or use the `host` query parameter in the URL to override it
-  readonly coreIpAddress = '192.168.1.220';
-
   // TODO - 00 ~ Run 'npm install' from the terminal to install the dependancies.
+  //             Then copy 'src/environments/environment.example.ts' to 'environment.ts' and set your Core's IP address.
   // TODO - 01 ~ Run 'npm install @q-sys/qrwc' to install the QRWC library.
   // TODO - 02 ~ Run 'ng serve' to launch the application and open it in your default browser.
 
@@ -37,14 +35,22 @@ export class App implements OnInit {
 
       const entries = this.getQueryParameters();
       const pollVal = entries['poll'];
-      const coreIP = String(entries['host'] ?? this.coreIpAddress);
+      // The Core address and access key are set in src/environments/environment.ts
+      // Use the `host` query parameter in the URL to override the address
+      const { host: defaultHost, apiKey } = environment.qsys;
+      const host = String(entries['host'] ?? defaultHost);
 
       const pollingInterval =
         typeof pollVal === 'number'
           ? pollVal
           : parseInt(String(pollVal ?? ''), 10) || 200;
 
-      await this.qrwcService.connect(coreIP, pollingInterval).catch((err) => {
+      await this.qrwcService.connect({
+        host,
+        // Never send the key to another host, or a crafted ?host= link could steal it
+        apiKey: host === defaultHost ? apiKey : undefined,
+        pollingInterval,
+      }).catch((err) => {
         console.error('QRWC connection error:', err);
       });
 
