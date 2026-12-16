@@ -1,4 +1,4 @@
-import { Component, effect, HostBinding, inject, signal } from '@angular/core';
+import { Component, effect, HostBinding, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RackScrewComponent } from '../equipment-rack/rack-screw/rack-screw';
 import { QrwcAngularService } from '../services/qrwc-angular-service';
 import { sign } from 'chart.js/helpers';
@@ -8,6 +8,7 @@ import { sign } from 'chart.js/helpers';
   standalone: true,
   imports: [RackScrewComponent],
   templateUrl: './core-24f.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './core-24f.scss',
 })
 export class Core24fComponent {
