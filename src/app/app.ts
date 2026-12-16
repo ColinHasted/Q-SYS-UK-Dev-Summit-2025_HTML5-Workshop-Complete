@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { QrwcAngularService } from './services/qrwc-angular-service';
 import { EquipmentRack } from './equipment-rack/equipment-rack';
 import { VentPlateComponent } from './equipment-rack/vent-plate/vent-plate';
@@ -17,6 +17,7 @@ import { PinkNoiseComponent } from './pink-noise/pink-noise';
     PinkNoiseComponent,
   ],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
